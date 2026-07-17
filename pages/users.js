@@ -1,0 +1,6 @@
+import { heading } from './shared.js';
+
+export function renderUsers() {
+  const users = [['SM', 'Sarah Miller', 'Design', 'Leadership Essentials', '82'], ['DK', 'Daniel Kim', 'Operations', 'Project Management', '64'], ['JT', 'Jordan Taylor', 'Sales', 'Customer Excellence', '100'], ['AR', 'Avery Roberts', 'Engineering', 'Security Awareness', '46']];
+  return heading('Users', 'Manage people and their learning access.', '<button class="primary"><i data-lucide="user-plus"></i> Add user</button>') + `<div class="panel table-panel"><div class="table-head"><div class="search-input"><i data-lucide="search"></i><input placeholder="Search users"></div><button class="secondary">Export <i data-lucide="download"></i></button></div><table class="table"><thead><tr><th>Person</th><th>Department</th><th>Current training</th><th>Progress</th><th>Status</th></tr></thead><tbody>${users.map((user, index) => `<tr><td><div class="person"><span class="avatar ${index % 2 ? 'green-bg' : 'blue'}">${user[0]}</span>${user[1]}</div></td><td>${user[2]}</td><td>${user[3]}</td><td><span class="progress-line"><span style="width:${user[4]}%"></span></span>${user[4]}%</td><td><span class="pill ${user[4] === '100' ? 'green' : 'amber'}">${user[4] === '100' ? 'Completed' : 'In progress'}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
